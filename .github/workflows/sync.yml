@@ -29,41 +29,36 @@ jobs:
       - name: Check for GStack updates
         id: check
         run: |
-          # Add GStack as remote
-          git remote add gstack https://github.com/garrytan/gstack.git || true
+          # Add GStack as remote if not exists
+          git remote add gstack https://github.com/garrytan/gstack.git 2>/dev/null || true
 
           # Fetch latest
-          git fetch gstack main --depth 1
+          git fetch gstack main --depth 1 2>/dev/null || git fetch gstack master --depth 1 2>/dev/null || true
 
           # Check if there are new commits
           LOCAL=$(git rev-parse HEAD)
-          REMOTE=$(git rev-parse gstack/main)
+          REMOTE=$(git rev-parse gstack/main 2>/dev/null || git rev-parse gstack/master 2>/dev/null || echo "$LOCAL")
 
           if [ "$LOCAL" != "$REMOTE" ]; then
             echo "updates=true" >> $GITHUB_OUTPUT
-            echo "New GStack commits detected: $LOCAL -> $REMOTE"
+            echo "New GStack commits detected"
           else
             echo "updates=false" >> $GITHUB_OUTPUT
             echo "GStack is up to date"
           fi
 
-      - name: Create backup of original SKILL.md
-        if: steps.check.outputs.updates == 'true'
-        run: |
-          cp SKILL.md SKILL.md.backup || true
-
       - name: Pull GStack
         if: steps.check.outputs.updates == 'true'
         run: |
-          git subtree pull --prefix=gstack gstack main --squash || \
-          git pull gstack main --allow-unrelated-histories || true
+          git subtree pull --prefix=gstack gstack main --squash 2>/dev/null || \
+          git subtree pull --prefix=gstack gstack master --squash 2>/dev/null || \
+          git pull gstack main --allow-unrelated-histories 2>/dev/null || true
 
-      - name: Update CodeBuddy SKILL.md
+      - name: Create/update SKILL.md
         if: steps.check.outputs.updates == 'true'
         run: |
-          # Create CodeBuddy-compatible SKILL.md if it doesn't exist
-          if [[ ! -f "SKILL.md" ]]; then
-            cat > SKILL.md << 'EOF'
+          # Update the SKILL.md with latest GStack info
+          cat > SKILL.md << 'EOF'
 # GStack
 
 31 specialized AI agents for product development.
@@ -107,12 +102,6 @@ jobs:
 By Garry Tan (Y Combinator)
 MIT License
 EOF
-          fi
-
-      - name: Create/update scripts
-        run: |
-          # Ensure scripts are present
-          chmod +x setup-codebuddy.sh 2>/dev/null || true
 
       - name: Commit and tag
         if: steps.check.outputs.updates == 'true'
@@ -125,36 +114,5 @@ EOF
       - name: Push changes
         if: steps.check.outputs.updates == 'true'
         run: |
-          git push origin main --force || true
+          git push origin master --force || true
           git push origin "v$(date +%Y%m%d)" -f --tags || true
-
-      - name: Create Release
-        if: steps.check.outputs.updates == 'true'
-        uses: actions/create-release@v1
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        with:
-          tag_name: v${{ steps.date.outputs.date }}
-          release_name: GStack CodeBuddy v${{ steps.date.outputs.date }}
-          body: |
-            Synced with latest GStack release.
-
-            ## Installation
-
-            ```bash
-            curl -sSL https://raw.githubusercontent.com/${{ github.repository }}/main/install.sh | bash -s -- --project
-            ```
-
-            Or see README.md for full installation instructions.
-          draft: false
-          prerelease: false
-
-  notify:
-    needs: sync
-    if: always() && needs.sync.result == 'success'
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Success notification
-        if: needs.sync.outputs.updates == 'true'
-        run: echo "GStack synced successfully!"
