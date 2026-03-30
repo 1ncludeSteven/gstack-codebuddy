@@ -1,5 +1,7 @@
 # GStack for CodeBuddy IDE
 
+[中文说明 (Chinese)](README_ZH.md)
+
 One-command installation of [GStack](https://github.com/garrytan/gstack) (Garry Tan's AI development workflow - 31 specialized AI agents) for CodeBuddy IDE.
 
 ## Quick Install
