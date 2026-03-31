@@ -24,13 +24,13 @@
 
 ```bash
 # 项目级（当前项目）
-curl -sSL https://raw.githubusercontent.com/1ncludeSteven/gstack-codebuddy/main/install.sh | bash -s -- --project
+curl -sSL https://raw.githubusercontent.com/1ncludeSteven/gstack-codebuddy/master/install.sh | bash -s -- --project
 
 # 用户级（所有项目）
-curl -sSL https://raw.githubusercontent.com/1ncludeSteven/gstack-codebuddy/main/install.sh | bash -s -- --user
+curl -sSL https://raw.githubusercontent.com/1ncludeSteven/gstack-codebuddy/master/install.sh | bash -s -- --user
 
 # 更新已安装版本
-curl -sSL https://raw.githubusercontent.com/1ncludeSteven/gstack-codebuddy/main/install.sh | bash -s -- --update
+curl -sSL https://raw.githubusercontent.com/1ncludeSteven/gstack-codebuddy/master/install.sh | bash -s -- --update
 ```
 
 ---
@@ -151,7 +151,41 @@ curl -sSL https://raw.githubusercontent.com/1ncludeSteven/gstack-codebuddy/main/
 
 - 已安装 [CodeBuddy IDE](https://copilot.tencent.com/ide/)
 - Git
-- Bash (Linux/macOS/Windows WSL)
+- Bash (Linux/macOS) 或 PowerShell (Windows)
+
+---
+
+## 💻 Windows 安装
+
+### 方式 1: PowerShell（推荐）
+
+```powershell
+# 下载安装脚本
+Invoke-WebRequest -Uri "https://raw.githubusercontent.com/1ncludeSteven/gstack-codebuddy/master/install.ps1" -OutFile "install.ps1"
+
+# 项目级安装
+.\install.ps1 -Type Project
+
+# 用户级安装（所有项目）
+.\install.ps1 -Type User
+
+# 更新已安装版本
+.\install.ps1 -Type Update
+```
+
+### 方式 2: Git Bash / WSL
+
+如果你安装了 Git Bash 或 WSL，可以使用 Bash 安装脚本：
+
+```bash
+# 项目级
+curl -sSL https://raw.githubusercontent.com/1ncludeSteven/gstack-codebuddy/master/install.sh | bash -s -- --project
+
+# 用户级
+curl -sSL https://raw.githubusercontent.com/1ncludeSteven/gstack-codebuddy/master/install.sh | bash -s -- --user
+```
+
+> **注意：** 在 Windows 上，CodeBuddy 通常将配置存储在 `%USERPROFILE%\.codebuddy`
 
 ---
 

@@ -24,13 +24,13 @@
 
 ```bash
 # Project-level (current project)
-curl -sSL https://raw.githubusercontent.com/1ncludeSteven/gstack-codebuddy/main/install.sh | bash -s -- --project
+curl -sSL https://raw.githubusercontent.com/1ncludeSteven/gstack-codebuddy/master/install.sh | bash -s -- --project
 
 # User-level (all projects)
-curl -sSL https://raw.githubusercontent.com/1ncludeSteven/gstack-codebuddy/main/install.sh | bash -s -- --user
+curl -sSL https://raw.githubusercontent.com/1ncludeSteven/gstack-codebuddy/master/install.sh | bash -s -- --user
 
 # Update existing installation
-curl -sSL https://raw.githubusercontent.com/1ncludeSteven/gstack-codebuddy/main/install.sh | bash -s -- --update
+curl -sSL https://raw.githubusercontent.com/1ncludeSteven/gstack-codebuddy/master/install.sh | bash -s -- --update
 ```
 
 ---
@@ -151,7 +151,41 @@ curl -sSL https://raw.githubusercontent.com/1ncludeSteven/gstack-codebuddy/main/
 
 - [CodeBuddy IDE](https://copilot.tencent.com/ide/) installed
 - Git
-- Bash (Linux/macOS/Windows WSL)
+- Bash (Linux/macOS) or PowerShell (Windows)
+
+---
+
+## 💻 Windows Installation
+
+### Option 1: PowerShell (Recommended for Windows)
+
+```powershell
+# Download the installer
+Invoke-WebRequest -Uri "https://raw.githubusercontent.com/1ncludeSteven/gstack-codebuddy/master/install.ps1" -OutFile "install.ps1"
+
+# Project-level install
+.\install.ps1 -Type Project
+
+# User-level install (all projects)
+.\install.ps1 -Type User
+
+# Update existing installation
+.\install.ps1 -Type Update
+```
+
+### Option 2: Git Bash / WSL
+
+If you have Git Bash or WSL installed, you can use the Bash installer:
+
+```bash
+# Project-level
+curl -sSL https://raw.githubusercontent.com/1ncludeSteven/gstack-codebuddy/master/install.sh | bash -s -- --project
+
+# User-level
+curl -sSL https://raw.githubusercontent.com/1ncludeSteven/gstack-codebuddy/master/install.sh | bash -s -- --user
+```
+
+> **Note:** On Windows, CodeBuddy typically stores config at `%USERPROFILE%\.codebuddy`
 
 ---
 

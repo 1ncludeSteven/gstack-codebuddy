@@ -6,16 +6,16 @@
 #
 # Usage:
 #   # Quick install (project-level)
-#   curl -sSL https://raw.githubusercontent.com/[YOUR-USER]/gstack-codebuddy/main/install.sh | bash
+#   curl -sSL https://raw.githubusercontent.com/[YOUR-USER]/gstack-codebuddy/master/install.sh | bash
 #
 #   # Project-level install
-#   curl -sSL https://raw.githubusercontent.com/[YOUR-USER]/gstack-codebuddy/main/install.sh | bash -s -- --project
+#   curl -sSL https://raw.githubusercontent.com/[YOUR-USER]/gstack-codebuddy/master/install.sh | bash -s -- --project
 #
 #   # User-level install (all projects)
-#   curl -sSL https://raw.githubusercontent.com/[YOUR-USER]/gstack-codebuddy/main/install.sh | bash -s -- --user
+#   curl -sSL https://raw.githubusercontent.com/[YOUR-USER]/gstack-codebuddy/master/install.sh | bash -s -- --user
 #
 #   # Update existing installation
-#   curl -sSL https://raw.githubusercontent.com/[YOUR-USER]/gstack-codebuddy/main/install.sh | bash -s -- --update
+#   curl -sSL https://raw.githubusercontent.com/[YOUR-USER]/gstack-codebuddy/master/install.sh | bash -s -- --update
 #
 
 set -euo pipefail
@@ -71,10 +71,10 @@ Examples:
     $(basename "$0") --update
 
     # One-liner (project)
-    curl -sSL https://raw.githubusercontent.com/[USER]/gstack-codebuddy/main/install.sh | bash -s -- --project
+    curl -sSL https://raw.githubusercontent.com/[USER]/gstack-codebuddy/master/install.sh | bash -s -- --project
 
     # One-liner (user)
-    curl -sSL https://raw.githubusercontent.com/[USER]/gstack-codebuddy/main/install.sh | bash -s -- --user
+    curl -sSL https://raw.githubusercontent.com/[USER]/gstack-codebuddy/master/install.sh | bash -s -- --user
 
 EOF
     exit 0

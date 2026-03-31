@@ -22,3 +22,6 @@ Thumbs.db
 # Local config
 .env
 .env.local
+
+# Promotion (not for public release)
+PROMOTION.md
